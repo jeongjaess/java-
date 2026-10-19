@@ -10,6 +10,7 @@ int getBasePrice(int types) {
     return basePrices[types];
 }
 
+
 // 할인/추가 요금
 // getTimeOptionPrice(int timeCode) 메서드 / switch문을 사용하여 시간대 번호에 따른 할인/추가 요금을 반환
 // 1: 조조 할인 (-3,000원) 2: 프라임 타임/주말 피크 (+2,000원) 3: 심야 할인 (-2,000원) 4: 일반 시간대 (0원) 그 외: `0`원 반환
