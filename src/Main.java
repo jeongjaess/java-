@@ -41,6 +41,7 @@ int getTimeOptionPrice(int timeCode) {
 // printTicketReceipt(String screenType, String timeOption, int basePrice, int optionPrice, int count)
 
 
+
 void main() {
     int selectedScreen = 3;
     int selectedOptionPrice = 2;
