@@ -2,7 +2,7 @@
 String[] screenTypes = {"일반 2D", "3D 입체", "IMAX", "4DX"};
 
 //기본 티켓 가격 배열
-int[] basePrices = {14000, 16000, 22000, 20000};
+int[] basePrices = {141000, 160000, 221000, 220000};
 
 // 기본 가격 반환
 // getBasePrice() 메서드 / selectedScreen을 찾아 해당 인덱스의 기본 가격(prices[i])을 반환
