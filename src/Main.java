@@ -10,8 +10,9 @@ public class Main {
         System.out.println("연차 신청 3일");
         System.out.println("승인 전 남은 연차 " + manager.getRemainingDays(employee) + "일 남았습니다.");
 
-        manager.approveRequest(request, employee);
-        System.out.println("연차 승인 3일");
+        if (manager.approveRequest(request, employee)) {
+            System.out.println("연차 승인 " + request.getDays() + "일");
+        }
         System.out.println("남은 연차 " + manager.getRemainingDays(employee) + "일 남았습니다.");
         System.out.println("같은 신청 다시 승인");
 
@@ -25,8 +26,14 @@ public class Main {
         System.out.println("\n연차 신청 2일");
 
         request = new LeaveRequest(2);
+        if (manager.approveRequest(request, employee)) {
+            System.out.println("연차 승인 " + request.getDays() + "일");
+        }
+        System.out.println("남은 연차 " + manager.getRemainingDays(employee) + "일");
+
+        System.out.println("\n연차 신청 0일");
+        request = new LeaveRequest(0);
         manager.approveRequest(request, employee);
-        System.out.println("연차 승인 2일");
         System.out.println("남은 연차 " + manager.getRemainingDays(employee) + "일");
     }
 }
