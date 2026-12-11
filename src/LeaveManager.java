@@ -1,25 +1,25 @@
 // 연차 관리
 public class LeaveManager {
-    private Employee employee;
-    private LeaveRequest request;
     private int approvedDays = 0;
 
-    public LeaveManager(Employee employee) {
-        this.employee = employee;
-    }
-    // 연차 일수를 확인하고 신청 등록
-    public void submitRequest(int days) {
-        request = new LeaveRequest(days);
-    }   
+    // 남은 연차를 확인하고 승인
+    public void approveRequest(LeaveRequest request, Employee employee) {
+        if (request.isPending() == false) {
+            System.out.println("이미 승인한 신청입니다.");
+            return;
+        }
 
-    // 대기 상태와 잔여 일수를 확인하고 승인
-    public void approveRequest() {
+        if (request.getDays() > getRemainingDays(employee)) {
+            System.out.println("남은 연차가 부족합니다.");
+            return;
+        }
+
         request.approve();
-        approvedDays = request.getDays();
+        approvedDays = approvedDays + request.getDays();
     }
 
     // 남은 연차 조회
-    public int getRemainingDays() {
+    public int getRemainingDays(Employee employee) {
         return employee.remainingDays(approvedDays);
     }
 
