@@ -2,11 +2,11 @@
 public class Main {
     public static void main(String[] args) {
 
-        Employee employee = new Employee(10);
+        Employee employee = new Employee("1001", "홍길동", 10);
         LeaveManager manager = new LeaveManager();
         LeaveRequest request = new LeaveRequest(3);
 
-        System.out.println("처음 연차는 " + manager.getRemainingDays(employee) + "일입니다.");
+        employee.showInfo();
         System.out.println("연차 신청 3일");
         System.out.println("승인 전 남은 연차 " + manager.getRemainingDays(employee) + "일 남았습니다.");
 
