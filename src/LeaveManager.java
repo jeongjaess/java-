@@ -25,8 +25,15 @@ public class LeaveManager {
         return true;
     }
 
+    // 사용한 연차 합계 조회
+    public int getUsedDays() {
+        return approvedDays;
+    }
+
     // 남은 연차 조회
     public int getRemainingDays(Employee employee) {
-        return employee.remainingDays(approvedDays);
+        int days;
+        days = employee.remainingDays(approvedDays);
+        return days;
     }
 }
