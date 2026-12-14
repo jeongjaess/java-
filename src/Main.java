@@ -6,10 +6,45 @@ public class Main {
         LeaveManager manager = new LeaveManager();
         LeaveRequest request = new LeaveRequest(3);
 
-        employee.showInfo();
-        request = new LeaveRequest(0);
-        manager.approveRequest(request, employee);
-        System.out.println("남은 연차 " + manager.getRemainingDays(employee) + "일");
-        System.out.println("사용한 연차 합계 " + manager.getUsedDays() + "일");
+
+        int requestNum;
+        requestNum = request.getRequestId();
+
+        int getDays;
+        getDays = request.getDays();
+
+        boolean approveRequest;
+        approveRequest = request.isPending();
+        String stand = "";
+        if (approveRequest == true) {
+            stand = "대기";
+        }
+        else
+            stand = "승인";
+
+        System.out.println("신청번호 " + requestNum + "번");
+        System.out.println("신청 일수 " + getDays + "일");
+        System.out.println("신청상태 " + stand);
+
+        boolean requestStand;
+        requestStand = manager.approveRequest(request, employee);
+        if (requestStand == true) {
+            stand = "승인";
+        }
+        else
+            stand = "거절";
+
+        int remainingDays;
+        remainingDays = manager.getRemainingDays(employee);
+
+        int usedDays;
+        usedDays = manager.getUsedDays();
+
+
+        System.out.println("\n신청상태 " + stand);
+        System.out.println("남은 연차 " + remainingDays + "일");
+        System.out.println("사용한 총 연차 " + usedDays + "일");
+
+
     }
 }

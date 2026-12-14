@@ -2,10 +2,15 @@
 public class LeaveRequest {
     private int days;
     private boolean approved;
+    private int requestId;
 
     public LeaveRequest(int days) {
         this.days = days;
         this.approved = false;
+    }
+
+    public int getRequestId() {
+        return requestId + 1;
     }
 
     // 신청한 연차 일수 조회
